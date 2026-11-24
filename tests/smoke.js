@@ -1320,6 +1320,16 @@ const ls = (k) => window.localStorage.getItem(k);
   let oldErr = ""; try { await collection("cheltuieli").update(dirOld.id, { suma: dirOld.suma + 5 }); } catch (e) { oldErr = String(e && e.response && e.response.message || ""); }
   check(/12 ore/.test(oldErr) && store.cheltuieli[dirOld.id].suma === dirOld.suma, "and a direct edit of the old row is refused until the approval comes");
 
+  console.log("22. an administrator's cash rent comes out of his own account, never out of the EHL till (24 November 2026)");
+  /* the client used to test the till on a new rent row (no "sursa" yet), so a rent larger than the till was refused */
+  if ($("#closeSheet")) { click($("#closeSheet")); await tick(); }
+  click($('[data-view="add"]')); await tick(); click($('[data-form="chirii"]')); await tick();
+  setField("locatia", "Chetrosu"); setField("chirias", "Igor"); setField("mod", "Numerar"); setField("chirie", "70000"); setField("comunale", "1000"); setField("nota", "Achitat gazda"); await tick();
+  check(!/nu sunt destui bani/.test($("#sheet").textContent), "a cash rent of 71 000, far above the till, shows no till shortage: it is the administrator's own money");
+  submit($("#recf")); await tick(60);
+  const rentA = Object.values(store.chirii).find(r => r.locatia === "Chetrosu");
+  check(!$("#recf") && rentA && rentA.chirie === 70000 && rentA.sursa === "Avans" && rentA.platitDe === currentUser.nume, "the rent is saved from the administrator's account (sursa Avans, platitDe = him), the form closed");
+
   console.log(errors.length ? "\nERRORS:\n" + errors.join("\n") : "\nALL GOOD");
   process.exit(errors.length ? 1 : 0);
 })().catch(e => { console.error("TEST CRASH", e); process.exit(2); });

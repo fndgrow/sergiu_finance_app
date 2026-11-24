@@ -1271,7 +1271,8 @@ function contractLei(p){return round2(n(p.sumaContract)+(aditEur(p)+n(p.contract
    An edit that takes no more than the row already took always passes, so old rows stay correctable. */
 function casaNeed(col,d){
   if(col==="iesiri")return (dinAvans(d)||(d.destinatie==="Dat persoanei"&&isTillPayer(d.persoana)))?null:{v:d.valuta||"MDL",s:n(d.suma)};
-  if(col==="chirii")return (d.mod==="Numerar"&&!dinAvans(d))?{v:d.valuta||"MDL",s:chirieTotal(d)}:null;
+  /* a cash rent leaves the till only when the cashier pays it; a new row has no "sursa" yet, so the role decides, like for expenses */
+  if(col==="chirii")return (d.mod==="Numerar"&&(d.sursa?!dinAvans(d):isCasierMe()))?{v:d.valuta||"MDL",s:chirieTotal(d)}:null;
   if(col==="imprumuturi")return d.dinCasa?{v:d.valuta||"MDL",s:n(d.suma)}:null;
   if(col==="cheltuieli")return (d.mod==="Numerar"&&(d.platitDe?isTillPayer(d.platitDe):isCasierMe()))?{v:d.valuta||"MDL",s:n(d.suma)}:null; /* the cashier's cash expense leaves the till, in its currency */
   return null;
