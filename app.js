@@ -150,7 +150,7 @@ ro:{
  cont_lei:"Pe cont intră doar lei: alegeți MDL.",
  d_rest:"Restituire fondator",s_fond:"Datorii către fondatori",l_fond_primit:"Împrumutat de la fondatori",l_fond_dat:"Datorie",
  pontaj_h:"Pontajul se face doar pentru angajații pe care i-ați creat dumneavoastră.",
- pontaj_pay:"Achitat: plătesc acum",pontaj_pay_h:"Se creează cheltuieli „Salarii” pe proiectele din zilele lunii (sau EHL). Banii ies din avansul dvs.; la director, din casă. Plata merge și dacă banii lipsesc.",pontaj_suma:"Achit acum",pontaj_suma_h:"Gol = toată suma rămasă pe lună (în valuta aleasă), inclusiv zilele bifate de alți colaboratori. Puteți scrie și o parte, de exemplu doar zilele dvs.",pay_multi:"Încă o valută",pay_multi_h:"Salariul poate fi dat în 2–3 valute deodată, de exemplu 100 USD + 200 MDL. Fiecare sumă se scade strict din valuta ei.",
+ pontaj_pay:"Achitat: plătesc acum",pontaj_pay_h:"Se creează cheltuieli „Salarii” pe proiectele din zilele lunii (sau EHL). Banii ies din avansul dvs.; la director, din casă. Plata merge și dacă banii lipsesc.",pontaj_mod_h:"Numerar: banii ies din avansul sau contul dvs. Transfer: banii ies din contul bancar al firmei, de exemplu o rată de leasing plătită pentru angajat. În ambele cazuri suma se scade din salariul lui.",pontaj_nota_h:"Opțional, de exemplu „Leasing auto”. Apare în descrierea plății.",pontaj_suma:"Achit acum",pontaj_suma_h:"Gol = toată suma rămasă pe lună (în valuta aleasă), inclusiv zilele bifate de alți colaboratori. Puteți scrie și o parte, de exemplu doar zilele dvs.",pay_multi:"Încă o valută",pay_multi_h:"Salariul poate fi dat în 2–3 valute deodată, de exemplu 100 USD + 200 MDL. Fiecare sumă se scade strict din valuta ei.",
  pontaj_paid:"Achitat deja",ang_deact:"Șterge angajatul",ang_deact_h:"Angajatul trece în arhivă: dispare din liste, dar pontajele, salariile și istoricul lui rămân.",ang_deact_yes:"Da, trece în arhivă",ang_deact_done:"Angajat trecut în arhivă",pontaj_dinavans:"Colaborator: salariul se scade din avansul lui, nu din casă",pontaj_due:"De achitat",pontaj_nosal:"Angajatul nu are salariu stabilit, nu este nimic de achitat.",pontaj_nota:"Salariu pontaj",
  srv_ies_op:"Colaboratorul înregistrează din avans doar plăți de salariu (bifa Achitat din pontaj).",
  a_grafic:"Grafic de lucru",a_grafic_d:"Ore lucrate, zi cu zi",gr_full:"8h",gr_ore:"ore",gr_h1:"Ore 1–15",gr_h2:"Ore 16–sfârșit",gr_tot:"Total ore",gr_zile:"Zile (8 ore = o zi)",
@@ -328,7 +328,7 @@ ru:{
  srv_ies_op:"Сотрудник записывает из аванса только выплаты зарплаты (галочка «Оплачено» в табеле).",
  a_grafic:"График работы",a_grafic_d:"Часы по дням",gr_full:"8ч",gr_ore:"ч",gr_h1:"Часы 1–15",gr_h2:"Часы 16–конец",gr_tot:"Всего часов",gr_zile:"Дней (8 часов = день)",
  gr_din:"Дни берутся из графика работы и вручную не вводятся.",arch_ang:"Архив: неактивные сотрудники",arch_ang_h:"Не показываются в графике, табеле и отчётах; их записи остаются. Можно вернуть в любой момент.",inact_lbl:"Неактивные",
- gr_mode_ang:"По сотруднику",gr_mode_zi:"По дню",gr_zi:"День",gr_half:"½ дня",gr_mine:"мои дни",pontaj_suma:"Выплачиваю сейчас",pontaj_suma_h:"Пусто = весь остаток за месяц (в выбранной валюте), включая дни, отмеченные другими. Можно указать часть, например только свои дни.",pay_multi:"Ещё одна валюта",pay_multi_h:"Зарплату можно выдать в 2–3 валютах сразу, например 100 USD + 200 MDL. Каждая сумма списывается строго со своей валюты.",
+ gr_mode_ang:"По сотруднику",gr_mode_zi:"По дню",gr_zi:"День",gr_half:"½ дня",gr_mine:"мои дни",pontaj_mod_h:"Наличные: деньги уходят из вашего аванса или счёта. Перевод: деньги уходят с банковского счёта фирмы, например платёж по лизингу за сотрудника. В обоих случаях сумма вычитается из его зарплаты.",pontaj_nota_h:"Необязательно, например «Лизинг авто». Попадает в описание выплаты.",pontaj_suma:"Выплачиваю сейчас",pontaj_suma_h:"Пусто = весь остаток за месяц (в выбранной валюте), включая дни, отмеченные другими. Можно указать часть, например только свои дни.",pay_multi:"Ещё одна валюта",pay_multi_h:"Зарплату можно выдать в 2–3 валютах сразу, например 100 USD + 200 MDL. Каждая сумма списывается строго со своей валюты.",
  gr_h_zi:"Выберите дату, затем у каждого сотрудника отметьте полный день или половину. Каждая отметка сохраняется сразу, с вашим именем.",
  gr_lock:"Дни до последней выплаты закрыты и больше не меняются.",srv_gr_dup:"Этот день уже отмечен другим пользователем.",gr_other:"День внёс другой пользователь, изменить его нельзя.",
  f_complet:"Полный оклад (за весь месяц, независимо от дней)",f_complet_h:"Выплачивается весь месячный оклад плюс премия.",
@@ -1009,7 +1009,7 @@ function dayRanges(list){var out=[],i=0;list=list.slice().sort(function(a,b){ret
 function salPaidTxt(r){
   if(!r||r.categorie!=="Salarii"||!r.angajat||!r.luna)return "";
   var me=salCover(r.angajat,r.luna).byPay[r.id],days=me?me.cov.filter(function(c){return !c.day.extra}).map(function(c){var d=c.day;return {d:d.d,half:d.half||!c.full}}):[];
-  return "✓ "+T("achitat")+(days.length?": "+dayRanges(days).join(", ")+" "+monthName(r.luna):"");
+  return "✓ "+T("achitat")+(r.mod==="Transfer"?" · "+T("transfer"):"")+(days.length?": "+dayRanges(days).join(", ")+" "+monthName(r.luna):"");
 }
 /* the block under a salary payment's form: the days it covers, the rate, what is still unpaid */
 function salCoverHtml(rec){
@@ -1062,7 +1062,8 @@ function payLines(d,dueLei){
   else if(rest>0.004){var s1=round2(rest/c1);out.unshift({suma:s1,valuta:v1,curs:c1,lei:round2(s1*c1)});}
   return out;
 }
-function platesteSalariu(angajat,luna,lines){
+function platesteSalariu(angajat,luna,lines,mod,nota){
+  mod=mod==="Transfer"?"Transfer":"Numerar";nota=String(nota||"").trim(); /* a transfer comes from the firm's bank account, cash from the payer's own money */
   var rows=S.grafic.filter(function(r){return sameP(r.angajat,angajat)&&String(r.data||"").slice(0,7)===luna&&n(r.ore)>0}); /* everyone's days: the payment covers the whole month */
   var groups={},tot=0;rows.forEach(function(r){var k=(r.pentru==="Proiect"&&r.proiect)?"Proiect|"+r.proiect:"EHL|";groups[k]=(groups[k]||0)+n(r.ore);tot+=n(r.ore)});
   var keys=Object.keys(groups);if(!keys.length||!(tot>0)){keys=["EHL|"];groups["EHL|"]=1;tot=1;}
@@ -1074,8 +1075,8 @@ function platesteSalariu(angajat,luna,lines){
     keys.forEach(function(k,i){
       var share=i===keys.length-1?left:round2(ln.suma*groups[k]/tot);left=round2(left-share);if(!(share>0))return;
       var pt=k.split("|")[0],pr=k.split("|")[1],pj=S.proiecte.filter(function(x){return sameP(x.nume,pr)})[0];
-      p=p.then(function(){return saveDoc("cheltuieli",{data:today(),suma:share,valuta:ln.valuta,curs:ln.curs,categorie:"Salarii",descriere:T("sal_descr")+" "+angajat+" · "+monthName(luna),
-        client:pj?(pj.client||""):"",proiect:pt==="Proiect"?pr:"",pentru:pt,platitDe:payer,mod:"Numerar",sursa:"Avans",angajat:angajat,luna:luna})});
+      p=p.then(function(){return saveDoc("cheltuieli",{data:today(),suma:share,valuta:ln.valuta,curs:ln.curs,categorie:"Salarii",descriere:T("sal_descr")+" "+angajat+" · "+monthName(luna)+(nota?" · "+nota:""),
+        client:pj?(pj.client||""):"",proiect:pt==="Proiect"?pr:"",pentru:pt,platitDe:payer,mod:mod,sursa:mod==="Transfer"?"":"Avans",angajat:angajat,luna:luna})});
     });
   });
   return p;
@@ -1571,6 +1572,10 @@ var FORMS={
    {k:"extra",t:"number",l:"f_extra",step:"0.01",def:"0",hint:"f_extra_h",showIf:function(d){return !!d.angajat&&angajatCreatDeMine(d.angajat)}},
    /* "paid now": expenses "Salarii" on the projects of my days, for what is still due; from my advance (a director: from the till) */
    {k:"achitat",t:"checkbox",l:"pontaj_pay",hint:"pontaj_pay_h",showIf:function(d){return !!d.angajat&&pontajDue(dPlin(d))>0.004}},
+   /* cash leaves the payer's own money; a transfer leaves the firm's bank account (a leasing instalment, a rate paid for the
+      employee): either way it is salary paid, taken off what is due (1 December 2026) */
+   {k:"mod",t:"select",l:"f_mod",req:1,opts:[{v:"Numerar",l:T("numerar")},{v:"Transfer",l:T("transfer")}],def:"Numerar",hint:"pontaj_mod_h",showIf:function(d){return !!d.angajat&&!!d.achitat&&pontajDue(dPlin(d))>0.004}},
+   {k:"nota",t:"text",l:"f_nota",hint:"pontaj_nota_h",showIf:function(d){return !!d.angajat&&!!d.achitat&&pontajDue(dPlin(d))>0.004}},
    /* the whole remainder by default; a part (for instance one's own days only) when a sum is typed */
    {k:"suma",t:"number",l:"pontaj_suma",step:"0.01",hint:"pontaj_suma_h",showIf:function(d){return !!d.angajat&&!!d.achitat&&pontajDue(dPlin(d))>0.004}},
    /* in which currency (21 November 2026): the salary may be handed over in two or three currencies at once, each taken from its own */
@@ -3351,7 +3356,7 @@ function submitForm(){
     var b={};fields.forEach(function(f){
       if(f.t==="checkbox")return;
       if(f.newOnly&&st.id)return;
-      if(col==="pontaj"&&/^(suma|valuta|curs)/.test(f.k))return; /* the sum paid now and its currency lines are not columns of the timesheet */
+      if(col==="pontaj"&&(/^(suma|valuta|curs)/.test(f.k)||f.k==="mod"||f.k==="nota"))return; /* the sum paid now, its currency lines, the mode and the note are not columns of the timesheet */
       if(/^(suma|valuta|curs)[23]$/.test(f.k))return; /* the extra currency lines of a salary become rows of their own */
       b[f.k]=(f.t==="number")?n(d[f.k]):String(d[f.k]==null?"":d[f.k]).trim();
     });
@@ -3364,17 +3369,18 @@ function submitForm(){
     if(col==="chirii"&&!st.id){if(!isCasierMe()){b.sursa="Avans";b.platitDe=meName()}else{b.sursa="Casa";b.platitDe=""}} /* the server sets the same */
     if(col==="proiecte"&&!st.id)b.responsabili=meName(); /* the project belongs to the account that created it */
     if(col==="schimburi"&&!st.id)b.persoana=meName(); /* the exchange is the account's own; the server sets the same */
+    if(col==="pontaj")b.complet=!!d.complet; /* the whole-month mark goes with the row (it used to be attached after the save had already copied the body) */
     p=saveDoc(col,b,st.id);
     if(col==="cheltuieli"&&!st.id&&catMain(b.categorie)==="Salarii"){ /* a salary handed over in two or three currencies: one row per currency (21 November 2026) */
       payLines({suma:0,multi2:d.multi2,suma2:d.suma2,valuta2:d.valuta2,curs2:d.curs2,multi3:d.multi3,suma3:d.suma3,valuta3:d.valuta3,curs3:d.curs3},0).forEach(function(x){
         p=p.then(function(){return saveDoc("cheltuieli",Object.assign({},b,{suma:x.suma,valuta:x.valuta,curs:x.curs}))});
       });
     }
-    if(col==="pontaj"){b.complet=!!d.complet;}
     if(col==="pontaj"&&d.achitat){
       var dueB=dPlin({angajat:b.angajat,luna:b.luna,z1:b.z1,z2:b.z2,extra:b.extra,complet:!!d.complet}),due=pontajDue(dueB),lines=payLines(d,due);
       if(lines.length===1&&lines[0].valuta==="MDL"&&lines[0].lei>due)lines=[{suma:due,valuta:"MDL",curs:1,lei:due}]; /* lei alone never pay more than is due (as before) */
-      if(lines.reduce(function(a,x){return a+x.lei},0)>0.004)p=p.then(function(){return platesteSalariu(b.angajat,b.luna,lines)});
+      var payMod=d.mod==="Transfer"?"Transfer":"Numerar",payNota=String(d.nota||"").trim();
+      if(lines.reduce(function(a,x){return a+x.lei},0)>0.004)p=p.then(function(){return platesteSalariu(b.angajat,b.luna,lines,payMod,payNota)});
     }
   }
   p.then(function(){closeSheet();toast(T("saved"))})

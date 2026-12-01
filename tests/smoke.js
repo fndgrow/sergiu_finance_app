@@ -984,10 +984,12 @@ const ls = (k) => window.localStorage.getItem(k);
   check(store.cheltuieli[pay.id].suma === pz * 2, "the corrected payment is saved");
   if (sameMonth) { click($('[data-edit="cheltuieli"][data-id="' + pay.id + '"]')); await tick(60); check(/Toate zilele bifate ale lunii sunt achitate/.test($("#sheet").textContent), "with the doubled sum both days are covered"); click($("#closeSheet")); await tick(); }
   click($('[data-view="panou"]')); await tick(); if ($('[data-fold="ang"]').getAttribute("aria-expanded") !== "true") { click($('[data-fold="ang"]')); await tick(); }
+  if (sameMonth) { /* needs a ticked day before today (yesterday): on the first days of a month there is none, and the move is rightly allowed */
   click($('[data-edit="angajati"][data-id="' + nv.id + '"]')); await tick(); setField("dataInceput", dAgo(0)); submit($("#recf")); await tick(80);
   check(store.angajati[nv.id].dataInceput === dAgo(20) && /Data începerii nu poate fi după ele/.test($("#sheet").textContent), "the start date cannot be moved past days already ticked");
   click($("#closeSheet")); await tick();
   try { await collection("angajati").update(nv.id, { dataInceput: dAgo(0) }); check(false, "server refuses"); } catch (e) { check(/zile bifate/.test(e.message), "the server refuses it too"); }
+  }
 
   console.log("16. edits cannot forge money or move rows onto other people (the server rules, mirrored by the fake)");
   const asOp = async () => { click($('[data-view="set"]')); await tick(); click($("#exitdir")); await tick(30); await opLogin("4141"); };
@@ -1329,6 +1331,31 @@ const ls = (k) => window.localStorage.getItem(k);
   submit($("#recf")); await tick(60);
   const rentA = Object.values(store.chirii).find(r => r.locatia === "Chetrosu");
   check(!$("#recf") && rentA && rentA.chirie === 70000 && rentA.sursa === "Avans" && rentA.platitDe === currentUser.nume, "the rent is saved from the administrator's account (sursa Avans, platitDe = him), the form closed");
+
+  console.log("27. a salary paid by transfer from the firm's account (a leasing instalment) counts as salary paid (1 December 2026)");
+  /* the client's example: an employee on 30 000 a month; the firm pays his 15 000 leasing instalment by transfer, and that is half his salary */
+  if ($("#closeSheet")) { click($("#closeSheet")); await tick(); }
+  click($('[data-view="add"]')); await tick(); click($('[data-form="angajati"]')); await tick();
+  setField("nume", "Leasing Om"); setField("dataInceput", dAgo(0)); setField("salariu", "30000"); submit($("#recf")); await tick(80);
+  click($('[data-view="add"]')); await tick(); click($('[data-form="pontaj"]')); await tick();
+  setField("luna", dAgo(0).slice(0, 7)); setField("angajat", "Leasing Om"); await tick(); setField("complet", true); await tick();
+  check(/Total ?30\.000,00/.test($("#sheet").textContent) && !!$('[data-k="achitat"]') && !$('[data-k="mod"]'), "full month: 30 000 due, the Achitat box shows; the mode field waits for the tick");
+  setField("achitat", true); await tick();
+  check(!!$('[data-k="mod"]') && !!$('[data-k="nota"]') && /contul bancar al firmei/.test($("#sheet").textContent), "ticked: the mode (cash / transfer) and the note fields appear, the hint names the firm's account");
+  setField("mod", "Transfer"); setField("nota", "Leasing auto"); setField("suma", "15000"); await tick();
+  const trBefore = Object.values(store.cheltuieli).filter(r => r.mod === "Transfer").length;
+  submit($("#recf")); await tick(120);
+  const trSal = Object.values(store.cheltuieli).find(r => r.categorie === "Salarii" && r.mod === "Transfer" && r.angajat === "Leasing Om");
+  check(!$("#recf") && trSal && trSal.suma === 15000 && /Leasing auto/.test(trSal.descriere) && trSal.platitDe === currentUser.nume && Object.values(store.cheltuieli).filter(r => r.mod === "Transfer").length === trBefore + 1, "the payment is an expense Salarii by transfer, 15 000, with the note, paid by the administrator");
+  const pontLO = Object.values(store.pontaj).find(r => r.angajat === "Leasing Om");
+  check(pontLO && pontLO.complet === true, "the Salarii row keeps the whole-month mark (it used to be lost: attached after the save had copied the body)");
+  click($('[data-view="reg"]')); await tick(); click($('[data-tab="salarii"]')); await tick(); click($('[data-edit="pontaj"][data-id="' + pontLO.id + '"]')); await tick(60);
+  check(/Achitat deja ?15\.000,00/.test($("#sheet").textContent) && /De achitat ?15\.000,00/.test($("#sheet").textContent), "reopened from Registre → Salarii, the row counts the 15 000 transfer as paid: 15 000 of the 30 000 are still due");
+  click($("#closeSheet")); await tick();
+  click($('[data-view="reg"]')); await tick(); click($('[data-tab="cheltuieli"]')); await tick();
+  for (let pg = 1; pg < 20 && !$('[data-edit="cheltuieli"][data-id="' + trSal.id + '"]'); pg++) { const nx = $('.pager [data-page="' + pg + '"]:not([disabled])'); if (!nx) break; click(nx); await tick(); }
+  const trRow = $('[data-edit="cheltuieli"][data-id="' + trSal.id + '"]');
+  check(trRow && /Transfer/.test(trRow.textContent), "its register row says it was a transfer");
 
   console.log(errors.length ? "\nERRORS:\n" + errors.join("\n") : "\nALL GOOD");
   process.exit(errors.length ? 1 : 0);
