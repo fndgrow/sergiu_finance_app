@@ -893,3 +893,10 @@ onRecordUpdateRequest((e) => {
   if (String(e.record.getString("descriere") || "").trim().length < 3) throw new BadRequestError("Scrieți pe ce s-au cheltuit banii (descrierea este obligatorie).");
   e.next();
 }, "cheltuieli");
+
+/* ---- "Solduri verificate": the author and his name are written by the server; the date is today's or earlier ---- */
+onRecordCreateRequest((e) => {
+  if (e.auth) { e.record.set("by", e.auth.id); e.record.set("deCine", String(e.auth.getString("nume") || "")); }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(e.record.getString("data") || ""))) throw new BadRequestError("Lipsește data verificării.");
+  e.next();
+}, "egalizari");

@@ -1357,6 +1357,20 @@ const ls = (k) => window.localStorage.getItem(k);
   const trRow = $('[data-edit="cheltuieli"][data-id="' + trSal.id + '"]');
   check(trRow && /Transfer/.test(trRow.textContent), "its register row says it was a transfer");
 
+  console.log("28. 'Solduri verificate': the EHL account confirms the balances; the date and the figures stay as a history (7 December 2026)");
+  if ($("#closeSheet")) { click($("#closeSheet")); await tick(); }
+  click($('[data-view="ehl"]')); await tick();
+  check(!!$("#egal") && /Solduri verificate/.test($("#egal").textContent) && !$("#egalBtn"), "the administrator account sees the card on the EHL tab, without the confirm button");
+  const ehlCodeNow = store.utilizatori[currentUser.id].codEHL; /* the codes were changed earlier in the test */
+  await signOut(); await codeLogin(ehlCodeNow); await tick(40); click($('[data-view="ehl"]')); await tick();
+  check(!!$("#egalBtn") && /Încă nu a fost confirmată/.test($("#egal").textContent), "in the EHL account the button is there and nothing is confirmed yet");
+  click($("#egalBtn")); await tick();
+  check(/Da, confirm verificarea/.test($("#egalBtn").textContent) && !Object.keys(store.egalizari || {}).length, "the first tap only arms the button");
+  $("#egalNota").value = "extras BC"; click($("#egalBtn")); await tick(120);
+  const eg = Object.values(store.egalizari || {})[0];
+  check(eg && /^\d{4}-\d{2}-\d{2}$/.test(eg.data) && typeof eg.cont === "number" && typeof eg.firma === "number" && eg.nota === "extras BC", "the second tap writes the confirmation with today's date, the account and firm totals and the note");
+  check(/Verificat la/.test($("#egal").textContent) && /extras BC/.test($("#egal").textContent), "the card now shows 'Verificat la' with the date, who and the figures");
+
   console.log(errors.length ? "\nERRORS:\n" + errors.join("\n") : "\nALL GOOD");
   process.exit(errors.length ? 1 : 0);
 })().catch(e => { console.error("TEST CRASH", e); process.exit(2); });

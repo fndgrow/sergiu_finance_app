@@ -176,6 +176,7 @@ ro:{
  sec_redo_h:"Telefon nou pentru aplicația de autentificare? Introduceți codul curent și configurați din nou.",sec_redo:"Reconfigurează aplicația de autentificare",sec_reset_h:"Cineva și-a pierdut telefonul: resetați-i autentificarea (confirmați cu codul dumneavoastră). La următoarea intrare o configurează din nou.",sec_reset:"Resetează",sec_reset_done:"Autentificarea a fost resetată.",
  op_primit:"Primit de la director",op_primit_dir:"Luat din Casa EHL",op_dat:"Dat mai departe",op_adv_dir:"Bani luați din Casa EHL",nav_ehl:"EHL",app_ehl:"Casa EHL · contul comun",op_chn:"Cheltuit numerar",op_prop:"Din banii mei",op_tr:"Prin transfer (din cont)",op_adv:"Bani primiți de la director",op_proj:"Cheltuieli pe proiect",
  cont_intra:"Pe cont intră",
+ egal_t:"Solduri verificate",egal_h:"După ce ați comparat aplicația cu extrasul băncii și cu numerarul, confirmați aici. Rămâne data până la care totul este corect; dacă apare o diferență, se caută doar de la acea dată încoace.",egal_last:"Verificat la",egal_none:"Încă nu a fost confirmată nicio verificare.",egal_btn:"Confirm: soldurile sunt corecte azi",egal_yes:"Da, confirm verificarea",egal_nota:"Notă (opțional)",egal_hist:"Verificări anterioare",egal_done:"Verificarea a fost înregistrată.",
  s_cont_minus:"Contul este în minus",l_cont_achitat:"De achitat pe cont",cont_minus_h:"Plățile prin transfer au depășit banii de pe cont. Mai jos sunt plățile care au dus contul în minus. Acoperiți-l cu o încasare prin transfer sau cu Ieșire din casă → Depus pe cont.",
  srv_cont:"Pe cont nu sunt destui bani. Depuneți mai întâi din casă.",srv_avans:"Nu aveți destui bani din avans. Cereți mai întâi bani de la director.",op_tr_h:"din contul firmei",din_casa:"din casă",cont_meu_disp:"Disponibil în contul meu",f_codehl:"Codul EHL",f_codehl_h:"Banii ies din Casa EHL: confirmați cu codul dumneavoastră EHL.",codehl_bad:"Codul EHL este greșit.",codehl_fmt:"Codul EHL trebuie să aibă între 4 și 64 de caractere.",codehl_none:"Nu aveți cod EHL: fără el nu se pot scoate bani din Casa EHL. Cereți-l în Setări → Utilizatori.",f_codehl_set:"Cod EHL (acces la Casa EHL)",f_codehl_set_h:"Cel puțin 4 caractere. Doar un director cu cod EHL poate scoate bani din casa comună.",f_din:"Din",f_din_h:"Casa EHL este casa comună a directorilor; Contul meu sunt banii pe care i-am luat din ea.",din_casa_ehl:"Casa EHL",din_cont_meu:"Contul meu",s_dirs:"Conturile administratorilor",s_dirs_h:"Banii luați de fiecare director din Casa EHL, ce a dat mai departe sau a cheltuit, și ce mai are în mână. Un sold negativ înseamnă că a plătit din banii lui: firma îi datorează suma și i-o dă înapoi din Casa EHL.",l_dirs:"La administratori",
  s_colab_exp:"Cheltuielile și chiriile colaboratorilor",s_tr:"Cheltuieli din cont (transfer)",tr_h:"La transfer banii se iau din contul bancar, nu de la persoană. Apăsați pe un nume ca să vedeți pe ce s-au cheltuit.",colab_tr:"Plătit prin transfer (din cont)",
@@ -350,6 +351,7 @@ ru:{
  sess_other:"В аккаунт вошли на другом устройстве. Введите код, чтобы продолжить здесь.",
  op_primit:"Получено от директора",op_primit_dir:"Взято из кассы EHL",op_dat:"Передано дальше",op_adv_dir:"Деньги, взятые из кассы EHL",nav_ehl:"EHL",app_ehl:"Касса EHL · общий счёт",op_chn:"Потрачено наличными",op_prop:"Из своих денег",op_tr:"Переводом (со счёта)",op_adv:"Деньги, полученные от директора",op_proj:"Расходы по проектам",
  cont_intra:"На счёт поступит",
+ egal_t:"Остатки сверены",egal_h:"Сравнив приложение с выпиской банка и наличными, подтвердите здесь. Остаётся дата, до которой всё верно; при расхождении искать нужно только с этой даты.",egal_last:"Сверено",egal_none:"Сверка ещё ни разу не подтверждалась.",egal_btn:"Подтверждаю: остатки сегодня верны",egal_yes:"Да, подтверждаю сверку",egal_nota:"Заметка (необязательно)",egal_hist:"Прежние сверки",egal_done:"Сверка записана.",
  s_cont_minus:"Счёт в минусе",l_cont_achitat:"Нужно внести на счёт",cont_minus_h:"Платежи переводом превысили деньги на счёте. Ниже — платежи, которые увели счёт в минус. Покройте его поступлением переводом или Выдачей из кассы → Внесено на счёт.",
  srv_cont:"На счёте недостаточно денег. Сначала внесите из кассы.",srv_avans:"В вашем авансе недостаточно денег. Сначала получите деньги у директора.",op_tr_h:"со счёта фирмы",din_casa:"из кассы",cont_meu_disp:"Доступно на моём счёте",f_codehl:"Код EHL",f_codehl_h:"Деньги уходят из кассы EHL: подтвердите своим кодом EHL.",codehl_bad:"Код EHL неверный.",codehl_fmt:"Код EHL должен быть от 4 до 64 символов.",codehl_none:"У вас нет кода EHL: без него нельзя брать деньги из кассы EHL. Задайте его в Настройки → Пользователи.",f_codehl_set:"Код EHL (доступ к кассе EHL)",f_codehl_set_h:"Не меньше 4 символов. Брать деньги из общей кассы может только директор с кодом EHL.",f_din:"Откуда",f_din_h:"Касса EHL — общая касса директоров; Мой счёт — деньги, которые я взял из неё.",din_casa_ehl:"Касса EHL",din_cont_meu:"Мой счёт",s_dirs:"Счета администраторов",s_dirs_h:"Сколько каждый директор взял из кассы EHL, что передал дальше или потратил, и сколько у него на руках. Отрицательный остаток значит, что он платил из своих денег: фирма ему должна и вернёт из кассы EHL.",l_dirs:"У администраторов",
  s_colab_exp:"Расходы и аренда сотрудников",s_tr:"Расходы со счёта (перевод)",tr_h:"При переводе деньги берутся с банковского счёта, а не у человека. Нажмите на имя, чтобы увидеть, на что они потрачены.",colab_tr:"Оплачено переводом (со счёта)",
@@ -747,6 +749,7 @@ function refreshData(){
   return Promise.all(DATA_COLS.map(function(col){
     return PB.collection(col).getFullList({batch:1000,requestKey:null}).then(function(items){got[col]=items.map(norm)}).catch(function(e){if(authErrOf(e))throw e});
   })).then(function(){
+    if(isDir)PB.collection("egalizari").getFullList({requestKey:null}).then(function(items){S.egalizari=items.map(norm)}).catch(function(){});
     return PB.collection("config").getFullList({requestKey:null}).then(function(items){if(items[0])S.cfg=normCfg(items[0])}).catch(function(){});
   }).then(function(){
     Object.keys(got).forEach(function(col){S[col]=got[col];loaded[col]=true});
@@ -793,6 +796,7 @@ function subscribe(){
       .catch(function(e){if(e&&e.status===404){signedOut();return}authErrOf(e)});
     sub("utilizatori",ME,function(ev){applyEvent("utilizatori",ev);checkSelf();selfCheck()});
   }
+  if(isDir)PB.collection("egalizari").getFullList({requestKey:null}).then(function(items){S.egalizari=items.map(norm);if(!sheetState)render()}).catch(function(){});
   PB.collection("config").getFullList({requestKey:null}).then(function(items){if(items[0])S.cfg=normCfg(items[0]);saveCache();if(!sheetState)render()}).catch(authErrOf);
   sub("config","*",function(ev){if(ev.action!=="delete")S.cfg=normCfg(ev.record);saveCache();if(!sheetState)render()});
   flushQueue();
@@ -2581,6 +2585,19 @@ function mineList(max){
   }).join("")+'</div>'+(all.length>max?'<button type="button" class="btn ghost" data-view="mine" style="margin-top:10px">'+esc(T("nav_mine"))+' ('+all.length+')</button>':'')+'</div>';
 }
 function vPanou(){return vPanouOp()} /* everyone's "Panou" is his own account; the firm-wide view is the EHL tab */
+/* "Solduri verificate": the last confirmation and the earlier ones; the button lives in the EHL account only */
+function egalList(){return (S.egalizari||[]).slice().sort(function(a,b){return String(b.created||b.ts||"").localeCompare(String(a.created||a.ts||""))})}
+function egalSnap(C){var casa={};valute().forEach(function(v){var s=round2((C.ramas&&C.ramas[v.cod])||0);if(s)casa[v.cod]=s});return {cont:round2(C.contMDL),casa:casa,firma:round2(C.totalFirma)}}
+function egalCasaTxt(c){if(typeof c==="string"){try{c=JSON.parse(c)}catch(e){c=null}}var k=c?Object.keys(c):[];return k.length?k.map(function(v){return money(n(c[v]))+" "+v}).join(" · "):"0,00"}
+function egalRow(r){return shortDate(r.data)+" · "+(r.deCine||"")+" · "+T("t_cont")+" "+money(n(r.cont))+" MDL · "+T("t_casa")+" "+egalCasaTxt(r.casa)+" · "+T("t_total")+" "+money(n(r.firma))+" MDL"+(r.nota?" · "+r.nota:"")}
+function egalCard(){
+  var lst=egalList(),last=lst[0];
+  var h='<div id="egal" style="margin-top:12px"><div class="card set-card"><div class="set-h"><span class="ic-badge tint" style="--c:var(--accent)">'+icon("check")+'</span><div><b>'+esc(T("egal_t"))+'</b><p>'+esc(T("egal_h"))+'</p></div></div>';
+  h+=last?'<p class="egal-last"><b>✓ '+esc(T("egal_last")+" "+shortDate(last.data))+'</b><span>'+esc(egalRow(last))+'</span></p>':'<p class="hint">'+esc(T("egal_none"))+'</p>';
+  if(ehlMode())h+='<div class="set-act"><input id="egalNota" type="text" placeholder="'+esc(T("egal_nota"))+'" maxlength="200"><button class="btn sm" type="button" id="egalBtn">'+icon("check")+'<span>'+esc(T("egal_btn"))+'</span></button></div>';
+  if(lst.length>1)h+='<details class="egal-hist"><summary>'+esc(T("egal_hist"))+' ('+(lst.length-1)+')</summary>'+lst.slice(1).map(function(r){return '<p class="hint">'+esc(egalRow(r))+'</p>'}).join("")+'</details>';
+  return h+'</div></div>';
+}
 function vPanouEHL(){
   if(!isDir)return vPanouOp();
   var C=calc(),h=statusNote();
@@ -2592,7 +2609,7 @@ function vPanouEHL(){
     +tile(T("t_cont"),money(C.contMDL),"MDL",C.contMDL<0?"neg":"",0,"bank")
     +tile(T("t_incasari"),money(C.incTotal),"MDL","pos",0,"inArrow")
     +tile(T("t_cheltuieli"),money(C.cheltTotal),"MDL","neg",0,"outArrow")
-    +'</div></div>';
+    +'</div>'+egalCard()+'</div>'; /* the verification mark sits in the totals block, so the reports keep their order */
 
   /* the account is below zero: how much has to be put on it, and the payments that took it there */
   var cd=contDeficit(C);
@@ -3563,6 +3580,16 @@ document.addEventListener("click",function(ev){
   if(t.closest&&t.closest("#closeSheet")){closeSheet();return;}
   /* a click on the dimmed backdrop around a form window closes it */
   if(t.classList&&t.classList.contains("sheet")){closeSheet();return;}
+  if(t.closest&&t.closest("#egalBtn")){
+    var eb=t.closest("#egalBtn");
+    if(eb.dataset.armed==="1"){
+      if(eb.disabled)return;eb.disabled=true;
+      var sn=egalSnap(calc()),nt=String(($("#egalNota")||{}).value||"").trim();
+      saveDoc("egalizari",{data:today(),nota:nt,deCine:meName(),cont:sn.cont,casa:sn.casa,firma:sn.firma}).then(function(){toast(T("egal_done"));render()})
+        .catch(function(e){toast(saveErr(e));render()});
+    }else{eb.dataset.armed="1";eb.innerHTML=icon("check")+'<span>'+esc(T("egal_yes"))+'</span>';}
+    return;
+  }
   if(t.closest&&t.closest("#deact")){
     var db=t.closest("#deact");
     if(db.dataset.armed==="1"){

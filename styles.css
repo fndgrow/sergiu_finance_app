@@ -880,3 +880,10 @@ label>span .cur-b{width:16px;height:16px;font-size:10px}
 /* a minus on the green tile (21 November 2026): red digits on a light pill, so the red reads clearly */
 .tile.big .v .cl.neg,.tile.big .t-sub .neg{color:var(--neg);background:rgba(255,255,255,.93);padding:1px 10px;border-radius:10px;display:inline-block;margin:2px 0;line-height:1.25}
 body.ehl-mode .tile.big .v .cl.neg{color:var(--neg)}
+/* "Solduri verificate" on the EHL dashboard */
+.egal-last{margin:8px 0 0;display:flex;flex-direction:column;gap:3px}
+.egal-last b{color:var(--pos)}
+.egal-last span,.egal-hist .hint{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+#egal .set-act{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#egal .set-act input{flex:1 1 180px;min-width:0}
+.egal-hist{margin-top:10px}.egal-hist summary{cursor:pointer;font-size:13px;color:var(--muted)}
